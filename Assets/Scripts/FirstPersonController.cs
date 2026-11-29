@@ -76,6 +76,9 @@ namespace StarterAssets
 
 		private const float _threshold = 0.01f;
 
+		// I WROTE THIS
+		[SerializeField] private Animator mouseModel;
+
 		private bool IsCurrentDeviceMouse
 		{
 			get
@@ -94,6 +97,11 @@ namespace StarterAssets
 			if (_mainCamera == null)
 			{
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+			}
+			// I WROTE THIS
+			if (mouseModel == null)
+			{
+				mouseModel = GetComponent<Animator>();
 			}
 		}
 
@@ -118,6 +126,10 @@ namespace StarterAssets
 			GroundedCheck();
 			Move();
 			
+			// I WROTE THIS, ANIMATE RUNNING
+
+			bool running = Mathf.Abs(_speed) > 0.01f;
+    		mouseModel.SetBool("isRunning", running);
 		}
 
 		private void LateUpdate()
@@ -205,6 +217,9 @@ namespace StarterAssets
 		{
 			if (Grounded)
 			{
+				// I WROTE THIS
+				mouseModel.SetBool("isJumping", false);
+				
 				// reset the fall timeout timer
 				_fallTimeoutDelta = FallTimeout;
 
@@ -229,6 +244,9 @@ namespace StarterAssets
 			}
 			else
 			{
+				// I WROTE THIS, ANIMATE JUMPING
+				mouseModel.SetBool("isJumping", true);
+				
 				// reset the jump timeout timer
 				_jumpTimeoutDelta = JumpTimeout;
 
