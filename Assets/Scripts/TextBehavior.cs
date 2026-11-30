@@ -11,9 +11,18 @@ public class TextBehavior : MonoBehaviour
     private int index;
     public bool isDialogueActive { get; private set; }
 
+    void Awake()
+    {
+        // Awake runs before Start, preventing race conditions if triggered early
+        if (!isDialogueActive)
+        {
+            gameObject.SetActive(false);
+        }
+    }
+    
     void Start()
     {
-        gameObject.SetActive(false); // Keep hidden at start
+        
     }
 
     void Update()

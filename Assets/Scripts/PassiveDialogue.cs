@@ -12,6 +12,8 @@ public class PassiveDialogue : MonoBehaviour
         lines = new string[2];
         lines[0] = "What a wonderful day to be alive in the wonderful town of Squeaksville!";
         lines[1] = "Time to do my duty at the pride of Squeaksville, the Cheese Factory!";
+
+        textBehavior.StartDialogue(lines);
     }
 
     // Update is called once per frame
