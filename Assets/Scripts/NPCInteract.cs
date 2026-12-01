@@ -10,6 +10,8 @@ public class NPCInteract : MonoBehaviour
     [SerializeField] private PullLever PullLever; // Reference to the PullLever script
 
     [SerializeField] private MachineOn machineOn; // Reference to the MachineOn script
+
+    public PassiveDialogue passiveDialogue;
     
     [TextArea(3, 5)]
     public string[] dialogueLines;
@@ -34,17 +36,22 @@ public class NPCInteract : MonoBehaviour
             if (powerBox != null)
             {
                 powerBox.PowerOn(); // Call the PowerOn method from the PowerBox script
+                dialogueBox.StartDialogue(dialogueLines, "You");
             }
             if (PullLever != null)
             {
                 PullLever.PullLeverAction(); // Call the PullLeverAction method from the PullLever script
+                dialogueBox.StartDialogue(dialogueLines, "You");
             }
             if (machineOn != null)
             {
                 machineOn.ActivateMachine(); // Call the ActivateMachine method from the MachineOn script
+                dialogueBox.StartDialogue(dialogueLines, "You");
             }
-                
-            dialogueBox.StartDialogue(dialogueLines);
+            else
+            {
+                passiveDialogue.YoureLate();
+            }
         }
     }
 

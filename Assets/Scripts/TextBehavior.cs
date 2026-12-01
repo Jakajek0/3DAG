@@ -5,6 +5,7 @@ using TMPro;
 public class TextBehavior : MonoBehaviour
 {
     public TextMeshProUGUI textComponent;
+    public TextMeshProUGUI talker;
     public float textSpeed = 0.05f;
 
     private string[] lines;
@@ -42,13 +43,15 @@ public class TextBehavior : MonoBehaviour
     }
 
     // Now accepts lines directly from whichever NPC you talk to
-    public void StartDialogue(string[] npcLines)
+    public void StartDialogue(string[] npcLines, string talkerName)
     {
         lines = npcLines;
         index = 0;
         textComponent.text = string.Empty;
         isDialogueActive = true;
+        talker.text = talkerName;
         gameObject.SetActive(true);
+
         StartCoroutine(TypeLine());
     }
 
@@ -74,6 +77,7 @@ public class TextBehavior : MonoBehaviour
             isDialogueActive = false;
             gameObject.SetActive(false);
             textComponent.text = string.Empty;
+            talker.text = string.Empty;
         }
     }
 }

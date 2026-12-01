@@ -1,32 +1,35 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
 public class PlayerCollisions : MonoBehaviour
 {
     // Door Animator
-    [SerializeField] private GameObject door; // An open slot in the Inspector to drag the hinge object into
+    //[SerializeField] private GameObject door; // An open slot in the Inspector to drag the hinge object into
 
-    private Animator doorAnimator;
+    //private Animator doorAnimator;
 
     // Door timer
-    [Header("Door timer")]
-    private bool startDoorTimer = false;
-    private float doorTimer = 0.0f;
-    [SerializeField] private float doorOpenTime = 3.0f;
+    //[Header("Door timer")]
+    //private bool startDoorTimer = false;
+    //private float doorTimer = 0.0f;
+    //[SerializeField] private float doorOpenTime = 3.0f;
 
     // Door sounds
-    [SerializeField] private AudioClip doorOpenSound;
-    [SerializeField] private AudioClip doorShutSound;
+    //[SerializeField] private AudioClip doorOpenSound;
+    //[SerializeField] private AudioClip doorShutSound;
     private AudioSource audio; // Will hold the AudioSource component
 
-    bool doorIsOpen = false;
+    //bool doorIsOpen = false;
 
     // Battery Sound
     [SerializeField] private AudioClip pickupCollectSound;
 
+    [SerializeField] private PassiveDialogue passiveDialogue;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        doorAnimator = door.GetComponent<Animator>();
+        //doorAnimator = door.GetComponent<Animator>();
         audio = GetComponent<AudioSource>();
     }
 
@@ -34,7 +37,7 @@ public class PlayerCollisions : MonoBehaviour
     void Update()
     {
         // Run a door timer
-        if (startDoorTimer)
+        /*if (startDoorTimer)
         {
             doorTimer += Time.deltaTime;
         }
@@ -43,17 +46,17 @@ public class PlayerCollisions : MonoBehaviour
             ShutDoor(); // This calls the custom method below
 
             doorTimer = 0.0f;
-        }
+        }*/
     }
 
     // Collision detection
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
         // Check if the player hits an object with the houseDoor tag
-        if (hit.gameObject.CompareTag("clockDoor"))
+        /*if (hit.gameObject.CompareTag("clockDoor"))
         {
             OpenDoor();
-        }
+        }*/
         if (hit.gameObject.CompareTag("swiss"))
         {
             SwissCollect.swissCollected = true;
@@ -61,7 +64,7 @@ public class PlayerCollisions : MonoBehaviour
     }
 
     // Custom open door method
-    private void OpenDoor()
+    /*private void OpenDoor()
     {
         if(!doorIsOpen)
         {
@@ -89,7 +92,7 @@ public class PlayerCollisions : MonoBehaviour
 
         // Set Animator parameter
         doorAnimator.SetBool("doorOpen", false);
-    }
+    }*/
 
     // Pickup collection
     void OnTriggerEnter(Collider coll)
@@ -99,6 +102,18 @@ public class PlayerCollisions : MonoBehaviour
             PickupCollect.pickupAmount++;
 
             audio.PlayOneShot(pickupCollectSound);
+
+            Destroy(coll.gameObject);
+        }
+        if (coll.gameObject.CompareTag("clockLook"))
+        {
+            passiveDialogue.ClockLook();
+
+            Destroy(coll.gameObject);
+        }
+        if (coll.gameObject.CompareTag("youreLate"))
+        {
+            passiveDialogue.YoureLate();
 
             Destroy(coll.gameObject);
         }

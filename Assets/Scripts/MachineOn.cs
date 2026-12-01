@@ -35,7 +35,8 @@ public class MachineOn : MonoBehaviour
         leverAnim.SetTrigger("isPulled");
         knobAnim.SetTrigger("Rotating");
 
-        Interact.dialogueLines[0] = "My job is gonna get replaced by robots...";
+        Interact.dialogueLines[0] = "That's weird. I thought I was on time. The clock said it was 8 AM.";
+        Interact.dialogueLines[1] = "I should check out the clock after work.";
 
         cheeseAnim.SetTrigger("Activate");
     }
