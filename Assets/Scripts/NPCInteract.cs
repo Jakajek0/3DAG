@@ -5,11 +5,11 @@ public class NPCInteract : MonoBehaviour
     public TextBehavior dialogueBox;
     public GameObject interactPrompt; // "Press E" UI icon
 
-    [SerializeField] private PowerBox powerBox; // Reference to the PowerBox script
+    [SerializeField] public PowerBox powerBox; // Reference to the PowerBox script
 
-    [SerializeField] private PullLever PullLever; // Reference to the PullLever script
+    [SerializeField] public PullLever PullLever; // Reference to the PullLever script
 
-    [SerializeField] private MachineOn machineOn; // Reference to the MachineOn script
+    [SerializeField] public MachineOn machineOn; // Reference to the MachineOn script
 
     public PassiveDialogue passiveDialogue;
     

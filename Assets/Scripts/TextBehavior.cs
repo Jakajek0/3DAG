@@ -8,6 +8,11 @@ public class TextBehavior : MonoBehaviour
     public TextMeshProUGUI talker;
     public float textSpeed = 0.05f;
 
+
+    [SerializeField] private FadeScreen fadeScreen;
+    [SerializeField] private NPCInteract npcInteract;
+
+
     private string[] lines;
     private int index;
     public bool isDialogueActive { get; private set; }
@@ -78,6 +83,13 @@ public class TextBehavior : MonoBehaviour
             gameObject.SetActive(false);
             textComponent.text = string.Empty;
             talker.text = string.Empty;
+
+            
+            if (npcInteract.machineOn != null && lines[0] == "That's weird. I thought I was on time. The clock said it was 8 AM.")
+            {
+                fadeScreen.faded = true;
+                fadeScreen.FadeToBlack();
+            }
         }
     }
 }

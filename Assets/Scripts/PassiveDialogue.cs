@@ -8,13 +8,17 @@ public class PassiveDialogue : MonoBehaviour
 
     [SerializeField] public CinemachineCamera bossCamera;
 
-    private bool bossTalked;
+    [SerializeField] public GameObject eveningClockCheck;
+
+    public bool bossTalked;
+    public bool evening;
 
     private string[] lines;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        eveningClockCheck.SetActive(false);
         lines = new string[2];
         lines[0] = "What a wonderful day to be alive in the wonderful town of Squeaksville!";
         lines[1] = "Time to do my duty and go to work at the pride of Squeaksville, the Cheese Factory!";
@@ -29,6 +33,10 @@ public class PassiveDialogue : MonoBehaviour
         {
             clockCamera.Priority = 5;
             bossCamera.Priority = 5;
+        }
+        if (evening == true)
+        {
+            eveningClockCheck.SetActive(true);
         }
     }
 
@@ -62,5 +70,36 @@ public class PassiveDialogue : MonoBehaviour
         }
 
         textBehavior.StartDialogue(lines, "Boss");
+    }
+
+    public void TimeChange()
+    {
+        lines = new string[2];
+        lines[0] = "Okay, my shift is over.";
+        lines[1] = "I should go look at the clock now.";
+
+        textBehavior.StartDialogue(lines, "You");
+    }
+
+    public void EveningClockCheck()
+    {
+        clockCamera.Priority = 20;
+        
+        lines = new string[2];
+        lines[0] = "Wait, the clock says the same time!? It must be broken!";
+        lines[1] = "The town is going to be in trouble if this isn't fixed soon!";
+
+        textBehavior.StartDialogue(lines, "You");
+    }
+
+    public void MechanismCheck()
+    {
+        clockCamera.Priority = 20;
+        
+        lines = new string[2];
+        lines[0] = "This mechanism seems to be broken.";
+        lines[1] = "Maybe I can find a spare part in the junkyard behind the neighborhood.";
+
+        textBehavior.StartDialogue(lines, "You");
     }
 }

@@ -113,8 +113,23 @@ public class PlayerCollisions : MonoBehaviour
         }
         if (coll.gameObject.CompareTag("youreLate"))
         {
-            passiveDialogue.YoureLate();
+            if (passiveDialogue.bossTalked == false)
+            {
+                passiveDialogue.YoureLate();
+            }
 
+            Destroy(coll.gameObject);
+        }
+        if (coll.gameObject.CompareTag("eveningClockCheck"))
+        {   
+            passiveDialogue.EveningClockCheck();
+            
+            Destroy(coll.gameObject);
+        }
+        if (coll.gameObject.CompareTag("mechanism"))
+        {   
+            passiveDialogue.MechanismCheck();
+            
             Destroy(coll.gameObject);
         }
     }
