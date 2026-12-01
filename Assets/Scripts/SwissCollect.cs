@@ -3,6 +3,8 @@ using UnityEngine.UI;
 
 public class SwissCollect : MonoBehaviour
 {
+    [SerializeField] PassiveDialogue passiveDialogue;
+    
     [SerializeField] Sprite swiss;
     [SerializeField] Sprite swisscollected;
     
@@ -10,7 +12,7 @@ public class SwissCollect : MonoBehaviour
     
     public static Image swissHud;
 
-    public static bool swissCollected = false;
+    public bool swissCollected = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,6 +21,8 @@ public class SwissCollect : MonoBehaviour
         swissHud = gameObject.GetComponentInChildren<Image>();
 
         swissCollected = false;
+
+        swissHud.enabled = false;
     }
 
     // Update is called once per frame
@@ -32,11 +36,21 @@ public class SwissCollect : MonoBehaviour
 
             swissObject.SetActive(false);
         }
+        else if (passiveDialogue.mechanismChecked == true)
+        {
+            swissHud.sprite = swiss;
+            
+            swissObject.SetActive(true);
+
+            swissHud.enabled = true;
+        }
         else
         {
             swissHud.sprite = swiss;
             
             swissObject.SetActive(true);
+
+            swissHud.enabled = false;
         }
     }
 }

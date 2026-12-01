@@ -10,6 +10,8 @@ public class PullLever : MonoBehaviour
 
     [SerializeField] private GameObject blocker;
 
+    [SerializeField] private GameObject chain;
+
     [SerializeField] private GameObject metalSheet1;
 
     [SerializeField] private GameObject metalSheet2;
@@ -36,6 +38,7 @@ public class PullLever : MonoBehaviour
         {
             hook.SetActive(false);
             blocker.SetActive(false);
+            chain.SetActive(false);
             metalSheet1.GetComponent<Collider>().enabled = false;
             metalSheet2.GetComponent<Collider>().enabled = false;
             

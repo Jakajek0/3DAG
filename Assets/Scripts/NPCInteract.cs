@@ -48,9 +48,13 @@ public class NPCInteract : MonoBehaviour
                 machineOn.ActivateMachine(); // Call the ActivateMachine method from the MachineOn script
                 dialogueBox.StartDialogue(dialogueLines, "You");
             }
-            else
+            if (gameObject.CompareTag("Boss"))
             {
                 passiveDialogue.YoureLate();
+            }
+            if (gameObject.CompareTag("Broken Swiss"))
+            {
+                passiveDialogue.RepairClock();
             }
         }
     }

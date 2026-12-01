@@ -10,6 +10,7 @@ public class PowerBox : MonoBehaviour
     [SerializeField] private GameObject light4;
 
     [SerializeField] private NPCInteract Interact;
+    [SerializeField] private PassiveDialogue passiveDialogue;
 
 
     private PickupCollect pickup;
@@ -44,6 +45,7 @@ public class PowerBox : MonoBehaviour
                 PickupCollect.pickupAmount = 0; // Reset the pickup amount after powering on
                 Interact.enabled = false; // Disable the NPCInteract script to prevent further interaction
                 isPoweredOn = true;
+                passiveDialogue.leverCamera.Priority = 20;
 
                 Interact.dialogueLines[0] = "That powered it on! Now I can pull the lever to use the crane!";
                 Interact.dialogueLines[1] = "It should be at the top of the crane.";

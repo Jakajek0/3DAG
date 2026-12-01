@@ -57,10 +57,6 @@ public class PlayerCollisions : MonoBehaviour
         {
             OpenDoor();
         }*/
-        if (hit.gameObject.CompareTag("swiss"))
-        {
-            SwissCollect.swissCollected = true;
-        }
     }
 
     // Custom open door method
@@ -113,6 +109,8 @@ public class PlayerCollisions : MonoBehaviour
         }
         if (coll.gameObject.CompareTag("youreLate"))
         {
+            passiveDialogue.bossCamera.Priority = 20;
+
             if (passiveDialogue.bossTalked == false)
             {
                 passiveDialogue.YoureLate();
@@ -122,15 +120,32 @@ public class PlayerCollisions : MonoBehaviour
         }
         if (coll.gameObject.CompareTag("eveningClockCheck"))
         {   
-            passiveDialogue.EveningClockCheck();
-            
-            Destroy(coll.gameObject);
+            if (passiveDialogue.evening == true)
+            {
+                passiveDialogue.EveningClockCheck();
+
+                Destroy(coll.gameObject);
+            }
         }
-        if (coll.gameObject.CompareTag("mechanism"))
+        if (coll.gameObject.CompareTag("mechanismCheck"))
         {   
-            passiveDialogue.MechanismCheck();
-            
-            Destroy(coll.gameObject);
+            if (passiveDialogue.evening == true && passiveDialogue.eveningClockChecked == true)
+            {
+                passiveDialogue.MechanismCheck();
+
+                Destroy(coll.gameObject);
+            }
+        }
+        if (coll.gameObject.CompareTag("junkyardEntrance"))
+        {
+            if (passiveDialogue.evening == false)
+            {
+                passiveDialogue.JunkyardBlocked();
+            }
+        }
+        if (coll.gameObject.CompareTag("swiss"))
+        {
+            passiveDialogue.swissCollect.swissCollected = true;
         }
     }
 }

@@ -5,20 +5,27 @@ public class PassiveDialogue : MonoBehaviour
 {
     [SerializeField] private TextBehavior textBehavior;
     [SerializeField] public CinemachineCamera clockCamera;
-
     [SerializeField] public CinemachineCamera bossCamera;
+    [SerializeField] public CinemachineCamera mechanismCamera;
+    [SerializeField] public CinemachineCamera junkyardMechanismCamera;
+    [SerializeField] public CinemachineCamera leverCamera;
 
-    [SerializeField] public GameObject eveningClockCheck;
+
+    [SerializeField] public GameObject junkyardBarrier;
+
+    [SerializeField] public SwissCollect swissCollect;
+    [SerializeField] public RepairClock repairClock;
 
     public bool bossTalked;
     public bool evening;
+    public bool mechanismChecked;
+    public bool eveningClockChecked;
 
     private string[] lines;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        eveningClockCheck.SetActive(false);
         lines = new string[2];
         lines[0] = "What a wonderful day to be alive in the wonderful town of Squeaksville!";
         lines[1] = "Time to do my duty and go to work at the pride of Squeaksville, the Cheese Factory!";
@@ -33,10 +40,13 @@ public class PassiveDialogue : MonoBehaviour
         {
             clockCamera.Priority = 5;
             bossCamera.Priority = 5;
+            mechanismCamera.Priority = 5;
+            junkyardMechanismCamera.Priority = 5;
+            leverCamera.Priority = 5;
         }
         if (evening == true)
         {
-            eveningClockCheck.SetActive(true);
+            junkyardBarrier.SetActive(false);
         }
     }
 
@@ -52,8 +62,6 @@ public class PassiveDialogue : MonoBehaviour
 
     public void YoureLate()
     {
-        bossCamera.Priority = 20;
-
         if (bossTalked == false)
         {
             bossTalked = true;
@@ -90,15 +98,59 @@ public class PassiveDialogue : MonoBehaviour
         lines[1] = "The town is going to be in trouble if this isn't fixed soon!";
 
         textBehavior.StartDialogue(lines, "You");
+
+        eveningClockChecked = true;
     }
 
     public void MechanismCheck()
     {
-        clockCamera.Priority = 20;
+        mechanismCamera.Priority = 20;
         
         lines = new string[2];
         lines[0] = "This mechanism seems to be broken.";
         lines[1] = "Maybe I can find a spare part in the junkyard behind the neighborhood.";
+
+        textBehavior.StartDialogue(lines, "You");
+
+        mechanismChecked = true;
+    }
+
+    public void JunkyardBlocked()
+    {
+        lines = new string[2];
+        lines[0] = "Why am I going to the junkyard?";
+        lines[1] = "I'm going to be late for work.";
+
+        textBehavior.StartDialogue(lines, "You");
+    }
+
+    public void SwissCollected()
+    {
+        lines = new string[2];
+        lines[0] = "I found the missing part!";
+        lines[1] = "Now I can go and fix the clock!";
+
+        textBehavior.StartDialogue(lines, "You");
+    }
+
+    public void RepairClock()
+    {
+        if (swissCollect.swissCollected == true)
+        {
+            repairClock.Repair();
+
+            clockCamera.Priority = 20;
+
+            lines = new string[2];
+            lines[0] = "That fixed it! The clock shows the correct time again!";
+            lines[1] = "Peace is now restored in Squeaksville!";
+        }
+        else
+        {
+            lines = new string[1];
+            lines[0] = "I can't fix the clock, I need to find the missing part first.";
+        }
+        
 
         textBehavior.StartDialogue(lines, "You");
     }

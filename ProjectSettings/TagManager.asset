@@ -10,6 +10,11 @@ TagManager:
   - swiss
   - clockLook
   - youreLate
+  - eveningClockCheck
+  - mechanismCheck
+  - junkyardEntrance
+  - Boss
+  - Broken Swiss
   layers:
   - Default
   - TransparentFX
