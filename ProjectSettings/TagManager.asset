@@ -15,6 +15,7 @@ TagManager:
   - junkyardEntrance
   - Boss
   - Broken Swiss
+  - mechanismClue
   layers:
   - Default
   - TransparentFX

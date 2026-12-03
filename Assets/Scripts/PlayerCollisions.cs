@@ -147,5 +147,11 @@ public class PlayerCollisions : MonoBehaviour
         {
             passiveDialogue.swissCollect.swissCollected = true;
         }
+        if (coll.gameObject.CompareTag("mechanismClue"))
+        {
+            passiveDialogue.MechanismClue();
+
+            Destroy(coll.gameObject);
+        }
     }
 }

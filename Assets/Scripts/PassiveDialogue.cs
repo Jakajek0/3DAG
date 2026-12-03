@@ -154,4 +154,15 @@ public class PassiveDialogue : MonoBehaviour
 
         textBehavior.StartDialogue(lines, "You");
     }
+
+    public void MechanismClue()
+    {
+        junkyardMechanismCamera.Priority = 20;
+        
+        lines = new string[2];
+        lines[0] = "I think I see the part I need under that pile of sheet metal!";
+        lines[1] = "Now how do I get to it?";
+
+        textBehavior.StartDialogue(lines, "You");
+    }
 }
