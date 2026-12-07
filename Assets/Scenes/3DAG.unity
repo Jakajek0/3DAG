@@ -31037,6 +31037,7 @@ MonoBehaviour:
   textSpeed: 0.05
   fadeScreen: {fileID: 910041922}
   npcInteract: {fileID: 1814335587}
+  passiveDialogue: {fileID: 5393215579111688481}
 --- !u!4 &998768149 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 947749f426189ed41b3dffbf4d04b618, type: 3}
@@ -52210,10 +52211,12 @@ MonoBehaviour:
   junkyardBarrier: {fileID: 1431119171}
   swissCollect: {fileID: 130971326}
   repairClock: {fileID: 938602452}
+  fadeScreen: {fileID: 910041922}
   bossTalked: 0
   evening: 0
   mechanismChecked: 0
   eveningClockChecked: 0
+  endGame: 0
 --- !u!1001 &7288094137546172433
 PrefabInstance:
   m_ObjectHideFlags: 0

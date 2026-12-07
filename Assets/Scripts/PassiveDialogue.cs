@@ -1,5 +1,7 @@
 using UnityEngine;
 using Unity.Cinemachine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class PassiveDialogue : MonoBehaviour
 {
@@ -16,10 +18,14 @@ public class PassiveDialogue : MonoBehaviour
     [SerializeField] public SwissCollect swissCollect;
     [SerializeField] public RepairClock repairClock;
 
+    [SerializeField] public FadeScreen fadeScreen;
+
     public bool bossTalked;
     public bool evening;
     public bool mechanismChecked;
     public bool eveningClockChecked;
+    private bool isWaiting;
+    public bool endGame;
 
     private string[] lines;
     
@@ -47,6 +53,10 @@ public class PassiveDialogue : MonoBehaviour
         if (evening == true)
         {
             junkyardBarrier.SetActive(false);
+        }
+        if (endGame == true && !isWaiting)
+        {
+            StartCoroutine(WaitAndClear());
         }
     }
 
@@ -165,4 +175,16 @@ public class PassiveDialogue : MonoBehaviour
 
         textBehavior.StartDialogue(lines, "You");
     }
+    IEnumerator WaitAndClear()
+    {
+        isWaiting = true;
+    
+        yield return new WaitForSeconds(2f); 
+        
+        fadeScreen.FadeToBlack();
+
+        yield return new WaitForSeconds(2f); 
+    
+        SceneManager.LoadScene(2);
+    }  
 }

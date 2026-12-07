@@ -11,6 +11,7 @@ public class TextBehavior : MonoBehaviour
 
     [SerializeField] private FadeScreen fadeScreen;
     [SerializeField] private NPCInteract npcInteract;
+    [SerializeField] private PassiveDialogue passiveDialogue;
 
 
     private string[] lines;
@@ -88,6 +89,11 @@ public class TextBehavior : MonoBehaviour
             if (npcInteract.machineOn != null && lines[0] == "That's weird. I thought I was on time. The clock said it was 8 AM.")
             {
                 fadeScreen.faded = true;
+                fadeScreen.FadeToBlack();
+            }
+            if (lines[0] == "That fixed it! The clock shows the correct time again!")   
+            {
+                passiveDialogue.endGame = true;
                 fadeScreen.FadeToBlack();
             }
         }
